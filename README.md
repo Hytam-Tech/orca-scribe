@@ -2,7 +2,7 @@
   <img src="assets/orca-scribe-logo.png" alt="Orca Scribe logo: an orca with a journal and pen" width="160">
   <h1>Orca Scribe</h1>
   <p><strong>Plan the research. Write the paper. Shape it for the journal.</strong></p>
-  <p>Portable academic-writing skills for Codex, Gemini CLI, and Claude Code.</p>
+  <p>Use with Codex, Gemini CLI, or Claude Code—standalone or through Orca.</p>
   <p>
     <img src="https://img.shields.io/badge/agent%20skills-portable-7257d5?style=for-the-badge" alt="Portable agent skills">
     <img src="https://img.shields.io/badge/output-Markdown-2563eb?style=for-the-badge&logo=markdown" alt="Markdown output">
@@ -11,6 +11,7 @@
   <p>
     <a href="#supported-agents">Supported agents</a> ·
     <a href="#included-skills">Skills</a> ·
+    <a href="#using-orca">Using Orca</a> ·
     <a href="#quick-start">Quick start</a> ·
     <a href="#prompts">Prompts</a> ·
     <a href="#journal-profile">Journal profile</a>
@@ -46,6 +47,37 @@ These instructions target **Codex, Gemini CLI, and Claude Code**. Browser chat p
 
 The first three skills are included in both Codex/Gemini and Claude Code project folders. The full Academic Research Suite is Codex-specific and is kept under `integrations/codex/` so Gemini and Claude do not load a Codex adapter by mistake.
 
+## Using Orca
+
+Orca is an optional desktop workspace for opening this repository and launching an agent. It does not include an AI model, agent CLI, or provider account; install and sign in to one of the supported clients separately. See [Orca's supported agents](https://orca.dev/docs/agents/supported) for the current list.
+
+### 1. Install Orca
+
+Download Orca for [Windows, macOS, or Linux](https://orca.dev/download), install it, and launch the app. On first launch, Orca may ask for access to your home directory so it can add repositories. Follow the [official install guide](https://orca.dev/docs/install) for platform-specific details.
+
+### 2. Install and sign in to an agent
+
+Choose one agent client and complete its own installation and sign-in:
+
+| Agent | Installation guide |
+| --- | --- |
+| Codex | [Codex CLI](https://developers.openai.com/codex/cli) |
+| Gemini CLI | [Gemini CLI installation](https://github.com/google-gemini/gemini-cli/blob/main/docs/get-started/installation.mdx) |
+| Claude Code | [Claude Code setup](https://code.claude.com/docs/en/setup) |
+
+Orca launches the installed client from the project workspace. Its permissions are controlled by Orca and the agent, so check **Settings → Agents → Agent Permissions** before starting; choose **Manual** if you want to approve actions as they run.
+
+### 3. Install the optional Word Document Viewer plugin
+
+This plugin is only needed to preview Word documents in Orca. It is not required for the Markdown skills or paper-writing workflow.
+
+1. Update Orca to version **1.4.248 or later**.
+2. Open **Settings → Plugins**.
+3. Search for **Word Document Viewer**, then select **Install**.
+4. Review the plugin access screen and enable it if you want to use it.
+
+The plugin opens `.docx` files as **read-only** pages. It can show page layout, tables, images, tracked changes, and comments, and supports search and zoom. It does not edit or save changes back to a Word document. See the [official plugin page](https://orca.dev/plugins/stablyai/orca-plugins/orca-docx) and [plugin README](https://github.com/stablyai/orca-plugins/blob/main/plugins/docx/README.md).
+
 ## Quick start
 
 ### 1. Clone the kit
@@ -55,11 +87,12 @@ git clone https://github.com/Hytam-Tech/orca-scribe.git
 cd orca-scribe
 ```
 
-### 2. Start your agent from the repository folder
+### 2. Open the repository and start your agent
 
-- **Codex:** project skills are in `.agents/skills/`.
-- **Gemini CLI:** project skills are in `.agents/skills/`. If asked, trust the workspace, then check with `/skills list`. Use `/skills reload` after changing files in a running session.
-- **Claude Code:** project skills are in `.claude/skills/`.
+- **In Orca:** add or open the cloned `orca-scribe` folder, then choose your installed agent from the agent picker.
+- **Codex:** open the repository as the project; skills are in `.agents/skills/`.
+- **Gemini CLI:** run it from this folder. If asked, trust the workspace, then check with `/skills list`. Use `/skills reload` after changing files in a running session.
+- **Claude Code:** start it from this folder; skills are in `.claude/skills/`.
 
 ### 3. Set the target journal
 
