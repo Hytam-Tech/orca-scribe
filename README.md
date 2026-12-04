@@ -1,5 +1,6 @@
 <div align="center">
-  <h1>📝 Orca Scribe</h1>
+  <img src="assets/orca-scribe-logo.jpg" alt="Orca Scribe logo: an orca with a journal and pen" width="260">
+  <h1>Orca Scribe</h1>
   <p><strong>Capture the work. Keep the context.</strong></p>
   <p>A lightweight journal skill for turning Orca work sessions into clear, dated Markdown notes.</p>
   <p>
