@@ -4,13 +4,13 @@
   <p><strong>Plan the research. Write the paper. Shape it for the journal.</strong></p>
   <p>Use with Codex, Gemini CLI, Google Antigravity, or Claude Code—directly or through Orca.</p>
   <p>
-    <img src="https://img.shields.io/badge/purpose-research%20writing-555555?style=for-the-badge" alt="Research writing kit">
-    <img src="https://img.shields.io/badge/agents-codex%20%7C%20gemini%20cli%20%7C%20antigravity%20%7C%20claude%20code-7257d5?style=for-the-badge" alt="Works with Codex, Gemini CLI, Google Antigravity, and Claude Code">
+    <img src="https://img.shields.io/badge/purpose-research%20writing-343434?style=for-the-badge&labelColor=1f1f1f" alt="Research writing kit">
+    <img src="https://img.shields.io/badge/agents-codex%20%7C%20gemini%20cli%20%7C%20antigravity%20%7C%20claude%20code-555555?style=for-the-badge&labelColor=1f1f1f" alt="Works with Codex, Gemini CLI, Google Antigravity, and Claude Code">
   </p>
   <p>
-    <img src="https://img.shields.io/badge/workspace-orca%20%7C%20any%20cli-444444?style=for-the-badge" alt="Orca can launch any CLI agent">
-    <img src="https://img.shields.io/badge/output-Markdown-2563eb?style=for-the-badge&logo=markdown" alt="Markdown output">
-    <img src="https://img.shields.io/badge/workflow-research%20to%20paper-159957?style=for-the-badge" alt="Research-to-paper workflow">
+    <img src="https://img.shields.io/badge/workspace-orca%20%7C%20any%20cli-424242?style=for-the-badge&labelColor=1f1f1f" alt="Orca can launch any CLI agent">
+    <img src="https://img.shields.io/badge/output-Markdown-666666?style=for-the-badge&logo=markdown&logoColor=white&labelColor=1f1f1f" alt="Markdown output">
+    <img src="https://img.shields.io/badge/workflow-research%20to%20paper-383838?style=for-the-badge&labelColor=1f1f1f" alt="Research-to-paper workflow">
   </p>
   <p>
     <a href="#supported-agents">Supported agents</a> ·
