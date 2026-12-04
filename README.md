@@ -2,13 +2,13 @@
   <img src="assets/orca-scribe-logo.png" alt="Orca Scribe logo: an orca with a journal and pen" width="160">
   <h1>Orca Scribe</h1>
   <p><strong>Plan the research. Write the paper. Shape it for the journal.</strong></p>
-  <p>Use Google Antigravity through Orca, or run the same skills directly with Codex, Gemini CLI, or Claude Code.</p>
+  <p>Use with Codex, Gemini CLI, Google Antigravity, or Claude Code—directly or through Orca.</p>
   <p>
     <img src="https://img.shields.io/badge/purpose-research%20writing-555555?style=for-the-badge" alt="Research writing kit">
-    <img src="https://img.shields.io/badge/focus-antigravity%20%2B%20orca-7257d5?style=for-the-badge" alt="Focused on Google Antigravity through Orca">
-    <img src="https://img.shields.io/badge/also%20works%20with-codex%20%7C%20gemini%20cli%20%7C%20claude%20code-555555?style=for-the-badge" alt="Also works with Codex, Gemini CLI, and Claude Code">
+    <img src="https://img.shields.io/badge/agents-codex%20%7C%20gemini%20cli%20%7C%20antigravity%20%7C%20claude%20code-7257d5?style=for-the-badge" alt="Works with Codex, Gemini CLI, Google Antigravity, and Claude Code">
   </p>
   <p>
+    <img src="https://img.shields.io/badge/workspace-orca%20%7C%20any%20cli-444444?style=for-the-badge" alt="Orca can launch any CLI agent">
     <img src="https://img.shields.io/badge/output-Markdown-2563eb?style=for-the-badge&logo=markdown" alt="Markdown output">
     <img src="https://img.shields.io/badge/workflow-research%20to%20paper-159957?style=for-the-badge" alt="Research-to-paper workflow">
   </p>
@@ -30,7 +30,7 @@ Orca Scribe is a reusable research and writing kit. Clone it once, open the repo
 
 ## Supported agents
 
-The shared skills use the open Agent Skills format, with project-level folders recognized by these clients:
+The shared skills use the open Agent Skills format. Open the repository directly in any client below, or use Orca as a workspace to launch the CLI you prefer:
 
 | Agent client | Skill folder in this repo | Setup |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ The shared skills use the open Agent Skills format, with project-level folders r
 | Gemini CLI | `.agents/skills/` | Open this folder as a trusted workspace, then run `/skills list`. [Gemini CLI skills docs](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/using-agent-skills.md) |
 | Claude Code | `.claude/skills/` | Start Claude Code from the repository. The shared skills are included in Claude's project-level folder. [Claude Code skills docs](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 
-The recommended Orca setup uses **Google Antigravity**. The same shared skills also work with **Codex, Gemini CLI, and Claude Code**. Browser chat products do not automatically load project-local skill folders from a Git clone.
+Orca can launch any CLI agent, so the Orca workflow is not tied to one client. Browser chat products do not automatically load project-local skill folders from a Git clone.
 
 ## Included skills
 
@@ -54,7 +54,7 @@ The first three skills are mirrored in `.agents/skills/` for Antigravity, Codex,
 
 ## Using Orca
 
-Orca is an optional desktop workspace for opening this repository and launching an agent. It does not include an AI model, agent CLI, or provider account; install and sign in to one of the supported clients separately. See [Orca's supported agents](https://orca.dev/docs/agents/supported) for the current list.
+Orca is a desktop workspace for opening this repository and launching CLI agents. It can launch any CLI agent; the selected client reads the skills from its project folder. Install and sign in to the agent and provider separately. See [Orca's supported agents](https://orca.dev/docs/agents/supported) for setup details.
 
 ### 1. Install Orca
 
@@ -95,7 +95,7 @@ cd orca-scribe
 
 ### 2. Open the repository and start your agent
 
-- **In Orca:** add or open the cloned `orca-scribe` folder, then choose your installed agent from the agent picker.
+- **In Orca:** add or open the cloned `orca-scribe` folder, then choose any installed CLI agent from the agent picker.
 - **Google Antigravity:** open this folder as a workspace; project skills are in `.agents/skills/`.
 - **Codex:** open the repository as the project; skills are in `.agents/skills/`.
 - **Gemini CLI:** run it from this folder. If asked, trust the workspace, then check with `/skills list`. Use `/skills reload` after changing files in a running session.
