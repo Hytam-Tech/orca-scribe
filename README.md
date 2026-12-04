@@ -2,10 +2,10 @@
   <img src="assets/orca-scribe-logo.png" alt="Orca Scribe logo: an orca with a journal and pen" width="160">
   <h1>Orca Scribe</h1>
   <p><strong>Plan the research. Write the paper. Shape it for the journal.</strong></p>
-  <p>Use with Codex, Gemini CLI, or Claude Code—standalone or through Orca.</p>
+  <p>Use with Codex, Gemini CLI, Google Antigravity, or Claude Code—standalone or through Orca.</p>
   <p>
     <img src="https://img.shields.io/badge/purpose-research%20writing-555555?style=for-the-badge" alt="Research writing kit">
-    <img src="https://img.shields.io/badge/agents-codex%20%7C%20gemini%20cli%20%7C%20claude%20code-7257d5?style=for-the-badge" alt="Works with Codex, Gemini CLI, and Claude Code">
+    <img src="https://img.shields.io/badge/agents-codex%20%7C%20gemini%20cli%20%7C%20antigravity%20%7C%20claude%20code-7257d5?style=for-the-badge" alt="Works with Codex, Gemini CLI, Google Antigravity, and Claude Code">
     <img src="https://img.shields.io/badge/orca-optional%20workspace-444444?style=for-the-badge" alt="Orca is an optional workspace">
   </p>
   <p>
@@ -34,22 +34,23 @@ The shared skills use the open Agent Skills format, with project-level folders r
 
 | Agent client | Skill folder in this repo | Setup |
 | --- | --- | --- |
-| Codex | `.agents/skills/` | Open the repository as the project. Skills are available from the project folder. [Codex skill docs](https://developers.openai.com/api/reference/cli) |
-| Gemini CLI | `.agents/skills/` | Open this folder as a trusted workspace, then run `/skills list`. Gemini CLI supports `.agents/skills/` as an alias. [Gemini CLI docs](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/using-agent-skills.md) |
+| Codex | `.agents/skills/` | Open the repository as the project. Skills are available from the project folder. [Codex CLI docs](https://developers.openai.com/codex/cli) |
+| Gemini CLI | `.agents/skills/` | Open this folder as a trusted workspace, then run `/skills list`. [Gemini CLI skills docs](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/using-agent-skills.md) |
+| Google Antigravity | `.agents/skills/` | Open this repository as a workspace. Antigravity discovers project skills from `.agents/skills/`. [Antigravity skills docs](https://antigravity.google/docs/skills) |
 | Claude Code | `.claude/skills/` | Start Claude Code from the repository. The shared skills are included in Claude's project-level folder. [Claude Code skills docs](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 
-These instructions target **Codex, Gemini CLI, and Claude Code**. Browser chat products do not automatically load project-local skill folders from a Git clone.
+These instructions target **Codex, Gemini CLI, Google Antigravity, and Claude Code**. Browser chat products do not automatically load project-local skill folders from a Git clone.
 
 ## Included skills
 
 | Skill | What it helps with | Availability |
 | --- | --- | --- |
-| `research-paper-writing` | Paper outlines and sections, paragraph flow, claim-evidence alignment, and reviewer-style self-review. Its examples focus on ML/CV/NLP papers. | Codex, Gemini CLI, Claude Code |
-| `journal-formatting` | Journal-specific section order, page layout, figures and tables, citation style, bibliography, and submission requirements. | Codex, Gemini CLI, Claude Code |
-| `orca-scribe` | Daily research or work notes from the current conversation. | Codex, Gemini CLI, Claude Code |
+| `research-paper-writing` | Paper outlines and sections, paragraph flow, claim-evidence alignment, and reviewer-style self-review. Its examples focus on ML/CV/NLP papers. | Codex, Gemini CLI, Antigravity, Claude Code |
+| `journal-formatting` | Journal-specific section order, page layout, figures and tables, citation style, bibliography, and submission requirements. | Codex, Gemini CLI, Antigravity, Claude Code |
+| `orca-scribe` | Daily research or work notes from the current conversation. | Codex, Gemini CLI, Antigravity, Claude Code |
 | `academic-research-suite` | Research planning, literature reviews, citation checks, paper review, revision, and full research-to-paper workflows. | Optional Codex-only integration |
 
-The first three skills are included in both Codex/Gemini and Claude Code project folders. The full Academic Research Suite is Codex-specific and is kept under `integrations/codex/` so Gemini and Claude do not load a Codex adapter by mistake.
+The first three skills are mirrored in `.agents/skills/` for Codex, Gemini CLI, and Antigravity, and in `.claude/skills/` for Claude Code. The full Academic Research Suite is Codex-specific and stays under `integrations/codex/` so other clients do not load its Codex adapter by mistake.
 
 ## Using Orca
 
@@ -67,6 +68,7 @@ Choose one agent client and complete its own installation and sign-in:
 | --- | --- |
 | Codex | [Codex CLI](https://developers.openai.com/codex/cli) |
 | Gemini CLI | [Gemini CLI installation](https://github.com/google-gemini/gemini-cli/blob/main/docs/get-started/installation.mdx) |
+| Google Antigravity | [Antigravity](https://antigravity.google/) |
 | Claude Code | [Claude Code setup](https://code.claude.com/docs/en/setup) |
 
 Orca launches the installed client from the project workspace. Its permissions are controlled by Orca and the agent, so check **Settings → Agents → Agent Permissions** before starting; choose **Manual** if you want to approve actions as they run.
@@ -96,6 +98,7 @@ cd orca-scribe
 - **In Orca:** add or open the cloned `orca-scribe` folder, then choose your installed agent from the agent picker.
 - **Codex:** open the repository as the project; skills are in `.agents/skills/`.
 - **Gemini CLI:** run it from this folder. If asked, trust the workspace, then check with `/skills list`. Use `/skills reload` after changing files in a running session.
+- **Google Antigravity:** open this folder as a workspace; project skills are in `.agents/skills/`.
 - **Claude Code:** start it from this folder; skills are in `.claude/skills/`.
 
 ### 3. Set the target journal
@@ -168,8 +171,8 @@ This kit contains components with different licenses. The Academic Research Suit
 
 | Path | Purpose |
 | --- | --- |
-| `.agents/skills/` | Shared skills for Codex and Gemini CLI |
-| `.claude/skills/` | The same portable skills for Claude Code |
+| `.agents/skills/` | Shared skills for Codex, Gemini CLI, and Google Antigravity |
+| `.claude/skills/` | Shared skill copies for Claude Code |
 | `integrations/codex/academic-research-suite/` | Optional Codex-only full research suite |
 | `assets/social-preview.png` | 1280 × 640 GitHub share image; upload it under **Settings → General → Social preview** |
 | `templates/journal-profile.md` | Editable journal layout and citation profile |
