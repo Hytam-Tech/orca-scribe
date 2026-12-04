@@ -4,7 +4,11 @@
   <p><strong>Plan the research. Write the paper. Shape it for the journal.</strong></p>
   <p>Use with Codex, Gemini CLI, or Claude Code—standalone or through Orca.</p>
   <p>
-    <img src="https://img.shields.io/badge/agent%20skills-portable-7257d5?style=for-the-badge" alt="Portable agent skills">
+    <img src="https://img.shields.io/badge/purpose-research%20writing-555555?style=for-the-badge" alt="Research writing kit">
+    <img src="https://img.shields.io/badge/agents-codex%20%7C%20gemini%20cli%20%7C%20claude%20code-7257d5?style=for-the-badge" alt="Works with Codex, Gemini CLI, and Claude Code">
+    <img src="https://img.shields.io/badge/orca-optional%20workspace-444444?style=for-the-badge" alt="Orca is an optional workspace">
+  </p>
+  <p>
     <img src="https://img.shields.io/badge/output-Markdown-2563eb?style=for-the-badge&logo=markdown" alt="Markdown output">
     <img src="https://img.shields.io/badge/workflow-research%20to%20paper-159957?style=for-the-badge" alt="Research-to-paper workflow">
   </p>
