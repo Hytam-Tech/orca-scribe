@@ -167,6 +167,7 @@ This kit contains components with different licenses. The Academic Research Suit
 | `.agents/skills/` | Shared skills for Codex and Gemini CLI |
 | `.claude/skills/` | The same portable skills for Claude Code |
 | `integrations/codex/academic-research-suite/` | Optional Codex-only full research suite |
+| `assets/social-preview.png` | 1280 × 640 GitHub share image; upload it under **Settings → General → Social preview** |
 | `templates/journal-profile.md` | Editable journal layout and citation profile |
 | `templates/daily.md` | Daily journal entry format |
 | `THIRD_PARTY_NOTICES.md` | License and source attributions |
