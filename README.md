@@ -167,4 +167,4 @@ The recommended `papers/`, `research/`, and `journal/` working folders are ignor
 
 Created by [Lucians K.](https://github.com/luciaans) for [Hytam Tech](https://hytamtech.web.id).
 
-This kit includes components with separate licenses. The Academic Research Suite is CC BY-NC 4.0 and may be used only for noncommercial purposes. The research-paper-writing skill is MIT-licensed. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component paths, source revisions, and attribution.
+Original Orca Scribe materials are licensed under the MIT License; see [`LICENSE`](LICENSE). Third-party components retain their own licenses: the Academic Research Suite is CC BY-NC 4.0 and may be used only for noncommercial purposes, while the research-paper-writing skill is MIT-licensed. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component paths, source revisions, and attribution.
