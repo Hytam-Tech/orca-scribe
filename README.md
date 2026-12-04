@@ -46,11 +46,13 @@ Orca can launch any CLI agent, so the Orca workflow is not tied to one client. B
 | Skill | What it helps with | Availability |
 | --- | --- | --- |
 | `research-paper-writing` | Paper outlines and sections, paragraph flow, claim-evidence alignment, and reviewer-style self-review. Its examples focus on ML/CV/NLP papers. | Antigravity, Codex, Gemini CLI, Claude Code |
+| `research-source-verification` | Checks bibliography metadata and whether cited sources support specific manuscript claims. | Antigravity, Codex, Gemini CLI, Claude Code |
 | `journal-formatting` | Journal-specific section order, page layout, figures and tables, citation style, bibliography, and submission requirements. | Antigravity, Codex, Gemini CLI, Claude Code |
 | `orca-scribe` | Daily research or work notes from the current conversation. | Antigravity, Codex, Gemini CLI, Claude Code |
-| `academic-research-suite` | Research planning, literature reviews, citation checks, paper review, revision, and full research-to-paper workflows. | Optional Codex-only integration |
+| `research-workflows-lite` | Prompt-only route to the deeper research, screening, experiment, and paper workflows bundled with this repo. | Gemini CLI and Antigravity; Codex fallback |
+| `academic-research-suite` | Research planning, literature reviews, citation checks, paper review, revision, and full research-to-paper workflows. | Bundled Codex adapter; official upstream plugin for Claude Code |
 
-The first three skills are mirrored in `.agents/skills/` for Antigravity, Codex, and Gemini CLI, and in `.claude/skills/` for Claude Code. The full Academic Research Suite is Codex-specific and stays under `integrations/codex/` so other clients do not load its Codex adapter by mistake.
+The four general-purpose skills are mirrored in `.agents/skills/` for Antigravity, Codex, and Gemini CLI, and in `.claude/skills/` for Claude Code. `research-workflows-lite` is an additional prompt-only router in `.agents/skills/`; it reads the vendored workflow documents without loading Codex-specific runtime instructions. The full Codex adapter stays under `integrations/codex/`.
 
 ## Using Orca
 
@@ -123,6 +125,12 @@ Use the research-paper-writing skill to help plan a paper about [topic]. My fiel
 Use the research-paper-writing skill to revise the [Introduction/Abstract/Methods] in papers/my-paper/draft.md. Preserve my scientific meaning, improve the argument flow, and flag claims that need evidence instead of adding unsupported claims.
 ```
 
+### Verify citations and source support
+
+```text
+Use the research-source-verification skill to check the citations in papers/my-paper/draft.md. Verify bibliography metadata and whether each cited source supports the specific claim. Report evidence locations, mismatches, and anything you could not verify. Do not edit the manuscript yet.
+```
+
 ### Apply journal formatting
 
 ```text
@@ -152,6 +160,33 @@ Start a new Codex session, then ask:
 ```text
 Use $academic-research-suite to plan a paper on [topic]. Identify the research question, evidence needed, outline, citation style, and next checkpoint. Stop after the plan.
 ```
+
+### Use the research workflows in Gemini CLI and Google Antigravity
+
+Open this cloned repository as the project or workspace. The `research-workflows-lite` skill routes requests to the vendored research workflow documents while using only the current agent's available tools. In Gemini CLI, check discovery with `/skills list`; in Antigravity, open the repository as a workspace.
+
+```text
+Use the research-workflows-lite skill to plan a paper on [topic]. Read the relevant workflow, clarify the research question, and return a plan with evidence needs and open questions. Do not draft the full paper yet.
+```
+
+This is a prompt-only route to the vendored workflows, not a native Gemini or Antigravity runtime adapter. Codex hooks, fixed agent teams, and Codex runtime tooling are not included. If a requested check needs a missing capability, the agent should report it instead of claiming it ran. The vendored suite is CC BY-NC 4.0, so its noncommercial and attribution terms apply.
+
+### Use the full research suite in Claude Code
+
+The upstream Academic Research Skills project provides a native Claude Code plugin. In a Claude Code session, install it with:
+
+```text
+/plugin marketplace add Imbad0202/academic-research-skills
+/plugin install academic-research-skills
+```
+
+Then start a workflow, for example:
+
+```text
+/academic-research-skills:ars-plan [topic]
+```
+
+This plugin is maintained upstream, separately from this repository's Codex adapter. It is licensed CC BY-NC 4.0; follow its attribution and noncommercial terms. See the [upstream setup guide](https://github.com/Imbad0202/academic-research-skills/blob/main/docs/SETUP.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Journal profile
 
