@@ -2,134 +2,138 @@
   <img src="assets/orca-scribe-logo.png" alt="Orca Scribe logo: an orca with a journal and pen" width="160">
   <h1>Orca Scribe</h1>
   <p><strong>Plan the research. Write the paper. Shape it for the journal.</strong></p>
-  <p>A reusable research and academic-writing skill kit for Orca-compatible agents.</p>
+  <p>Portable academic-writing skills for Codex, Gemini CLI, and Claude Code.</p>
   <p>
-    <img src="https://img.shields.io/badge/type-agent%20skills-7257d5?style=for-the-badge" alt="Agent skills">
+    <img src="https://img.shields.io/badge/agent%20skills-portable-7257d5?style=for-the-badge" alt="Portable agent skills">
     <img src="https://img.shields.io/badge/output-Markdown-2563eb?style=for-the-badge&logo=markdown" alt="Markdown output">
     <img src="https://img.shields.io/badge/workflow-research%20to%20paper-159957?style=for-the-badge" alt="Research-to-paper workflow">
   </p>
   <p>
-    <a href="#quick-start">Quick start</a> ·
+    <a href="#supported-agents">Supported agents</a> ·
     <a href="#included-skills">Skills</a> ·
-    <a href="#ready-to-use-prompts">Prompts</a> ·
-    <a href="#journal-profile">Journal profile</a> ·
-    <a href="#privacy">Privacy</a>
+    <a href="#quick-start">Quick start</a> ·
+    <a href="#prompts">Prompts</a> ·
+    <a href="#journal-profile">Journal profile</a>
   </p>
 </div>
 
 ---
 
-Orca Scribe is a small toolkit for turning research notes and drafts into structured academic papers. Clone it once, open it in Orca, and ask an agent to plan a paper, improve a section, format a manuscript, or keep a research journal.
+Orca Scribe is a reusable research and writing kit. Clone it once, open the repository in a supported agent, and ask for help planning a paper, improving a section, checking references, or applying a journal's format.
 
-> Orca and a compatible AI agent must be installed separately. The skills help with writing and formatting; the researcher remains responsible for the sources, methods, results, and final manuscript.
+> Skills provide workflows and writing guidance. The AI model and available tools come from the agent you run. You remain responsible for the sources, methods, results, and final manuscript.
+
+## Supported agents
+
+The shared skills use the open Agent Skills format, with project-level folders recognized by these clients:
+
+| Agent client | Skill folder in this repo | Setup |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | Open the repository as the project. Skills are available from the project folder. [Codex skill docs](https://developers.openai.com/api/reference/cli) |
+| Gemini CLI | `.agents/skills/` | Open this folder as a trusted workspace, then run `/skills list`. Gemini CLI supports `.agents/skills/` as an alias. [Gemini CLI docs](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/using-agent-skills.md) |
+| Claude Code | `.claude/skills/` | Start Claude Code from the repository. The shared skills are included in Claude's project-level folder. [Claude Code skills docs](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
+
+These instructions target **Codex, Gemini CLI, and Claude Code**. Browser chat products do not automatically load project-local skill folders from a Git clone.
 
 ## Included skills
 
-| Skill | Use it for |
-| --- | --- |
-| [`academic-research-suite`](.agents/skills/academic-research-suite/SKILL.md) | Research planning, literature and systematic reviews, paper drafting, citation checks, peer review, revision, and research-to-paper workflows. |
-| [`research-paper-writing`](.agents/skills/research-paper-writing/SKILL.md) | Drafting and revising paper sections, improving argument flow, checking evidence for claims, and reviewer-style self-review. Its examples focus on ML/CV/NLP papers. |
-| [`journal-formatting`](.agents/skills/journal-formatting/SKILL.md) | Applying a target journal's section order, layout, citation style, bibliography rules, figure placement, and submission requirements. |
-| [`orca-scribe`](.agents/skills/orca-scribe/SKILL.md) | Keeping concise daily research or work notes from the current conversation. |
+| Skill | What it helps with | Availability |
+| --- | --- | --- |
+| `research-paper-writing` | Paper outlines and sections, paragraph flow, claim-evidence alignment, and reviewer-style self-review. Its examples focus on ML/CV/NLP papers. | Codex, Gemini CLI, Claude Code |
+| `journal-formatting` | Journal-specific section order, page layout, figures and tables, citation style, bibliography, and submission requirements. | Codex, Gemini CLI, Claude Code |
+| `orca-scribe` | Daily research or work notes from the current conversation. | Codex, Gemini CLI, Claude Code |
+| `academic-research-suite` | Research planning, literature reviews, citation checks, paper review, revision, and full research-to-paper workflows. | Optional Codex-only integration |
 
-> **License note:** The bundled Academic Research Suite is licensed CC BY-NC 4.0, which permits noncommercial use only. The research-paper-writing skill is MIT-licensed. This is a mixed-license bundle; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) before reusing or redistributing components.
-
-The bundled [`academic-research-skills-codex`](https://github.com/Imbad0202/academic-research-skills-codex) package is the Codex-native sibling of [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills), which targets Claude Code. The separate [`Research-Paper-Writing-Skills`](https://github.com/Master-cai/Research-Paper-Writing-Skills) skill adds section-level writing guides and examples. The journal-formatting skill is local and uses an editable profile instead of assuming every journal follows the same rules.
-
-## Workflow
-
-```text
-Research notes and sources
-          ↓
-Plan the research question, paper structure, and evidence
-          ↓
-Draft and revise sections
-          ↓
-Apply the target journal's layout and reference style
-          ↓
-Review the manuscript and resolve missing items
-```
-
-Use one stage at a time, or ask the agent to guide you through the full workflow. Provide the research materials and target venue when you have them; the agent should flag missing evidence rather than invent it.
+The first three skills are included in both Codex/Gemini and Claude Code project folders. The full Academic Research Suite is Codex-specific and is kept under `integrations/codex/` so Gemini and Claude do not load a Codex adapter by mistake.
 
 ## Quick start
 
-### Requirements
+### 1. Clone the kit
 
-- Orca installed and running.
-- A compatible agent configured in Orca that can load project skills.
+```sh
+git clone https://github.com/Hytam-Tech/orca-scribe.git
+cd orca-scribe
+```
 
-### Set up
+### 2. Start your agent from the repository folder
 
-1. Clone the repository:
+- **Codex:** project skills are in `.agents/skills/`.
+- **Gemini CLI:** project skills are in `.agents/skills/`. If asked, trust the workspace, then check with `/skills list`. Use `/skills reload` after changing files in a running session.
+- **Claude Code:** project skills are in `.claude/skills/`.
 
-   ```sh
-   git clone https://github.com/Hytam-Tech/orca-scribe.git
-   ```
+### 3. Set the target journal
 
-2. Open the cloned `orca-scribe` folder in Orca.
-3. The skills are in `.agents/skills/`. If your agent loads project-local skills, they are ready to use. Otherwise, copy the skill folders into the skills directory configured for your agent.
-4. Edit [`templates/journal-profile.md`](templates/journal-profile.md) with the journal's requirements, or provide its official author-guidelines page in your prompt.
-5. Ask for one of the tasks below and review the draft and references before submission.
+Edit [`templates/journal-profile.md`](templates/journal-profile.md), or provide the journal's official author guidelines in your prompt.
 
-## Ready-to-use prompts
+### 4. Ask for the task
 
-### Plan a paper
+Use one of the prompts below. The skills can work in English or the language you request; specify the language of the manuscript and the target audience.
+
+## Prompts
+
+### Plan and draft a paper
 
 ```text
-Use $academic-research-suite to help plan a paper about [topic]. My field is [field], target journal is [journal], and current materials are [notes/data/sources]. Start with a research question, paper outline, and missing-evidence list. Stop before drafting the full paper.
+Use the research-paper-writing skill to help plan a paper about [topic]. My field is [field], my target journal is [journal], and my current materials are [notes/data/sources]. Start with the research question, outline, and missing-evidence list. Stop before drafting the full paper.
 ```
 
 ### Improve a section
 
 ```text
-Use $research-paper-writing to revise the [Introduction/Abstract/Methods] in papers/my-paper/draft.md. Preserve my scientific meaning, improve the argument flow, and flag claims that need evidence instead of adding unsupported claims.
+Use the research-paper-writing skill to revise the [Introduction/Abstract/Methods] in papers/my-paper/draft.md. Preserve my scientific meaning, improve the argument flow, and flag claims that need evidence instead of adding unsupported claims.
 ```
 
-### Check citations and references
+### Apply journal formatting
 
 ```text
-Use $academic-research-suite with ars-citation-check to check the in-text citations and reference list in papers/my-paper/draft.md against the sources I provide. Do not invent missing metadata; report anything you cannot verify.
-```
-
-### Format for a journal
-
-```text
-Use $journal-formatting to prepare papers/my-paper/draft.md for [journal]. Follow templates/journal-profile.md and the journal's current official author guidelines. Save a formatted copy, keep the original unchanged, and list any missing requirements or reference metadata.
+Use the journal-formatting skill to prepare papers/my-paper/draft.md for [journal]. Follow templates/journal-profile.md and the journal's current official guidelines. Save a formatted copy, keep the original unchanged, and report missing requirements or reference details.
 ```
 
 ### Keep a research log
 
 ```text
-Use $orca-scribe to add today's research progress, decisions, blockers, and next steps to the daily journal. Use only facts from this conversation and preserve existing notes.
+Use the orca-scribe skill to add today's research progress, decisions, blockers, and next steps to the daily journal. Use only facts from this conversation and preserve existing notes.
+```
+
+### Use the full research suite in Codex
+
+The optional suite is stored outside auto-discovery because it is Codex-specific. From the repository root, copy it into the Codex skills folder:
+
+```powershell
+Copy-Item -Recurse integrations/codex/academic-research-suite .agents/skills/
+```
+
+```sh
+cp -R integrations/codex/academic-research-suite .agents/skills/
+```
+
+Start a new Codex session, then ask:
+
+```text
+Use $academic-research-suite to plan a paper on [topic]. Identify the research question, evidence needed, outline, citation style, and next checkpoint. Stop after the plan.
 ```
 
 ## Journal profile
 
-Edit [`templates/journal-profile.md`](templates/journal-profile.md) to set the target venue and your preferred manuscript layout. It covers article type, section order, page setup, abstract and keyword limits, figure and table placement, citation style, bibliography ordering, and required declarations.
+Edit [`templates/journal-profile.md`](templates/journal-profile.md) for a journal, conference, or department. It covers article type, section order, page setup, abstract and keyword limits, figure and table placement, citation style, reference ordering, and required declarations.
 
-You can leave fields blank and ask the agent to identify what is missing. For current journal requirements, use the official author-guidelines page or provide the journal's template. The skill must not guess venue rules or fabricate reference details.
+The `journal-formatting` skill treats the profile and official author guidelines as the source of truth. It does not guess venue rules or invent reference details. When a current rule is missing, the skill asks for the guidelines or identifies the gap.
 
-## Files and privacy
+## Privacy
 
-The recommended working folders are:
+The recommended `papers/`, `research/`, and `journal/` working folders are ignored by Git so manuscripts and notes are not pushed accidentally. Review your Git settings before adding private material to any remote repository.
 
-```text
-papers/<project>/     Drafts and formatted copies
-research/<project>/   Notes, source matrices, and project materials
-journal/YYYY/MM/      Daily work or research logs
-```
+## Licenses and attribution
 
-`papers/`, `research/`, and `journal/` are ignored by Git by default so manuscripts and notes are not pushed accidentally. Review your Git settings before adding private material to any remote repository.
+This kit contains components with different licenses. The Academic Research Suite is CC BY-NC 4.0 and may be used only for noncommercial purposes. The research-paper-writing skill is MIT-licensed. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component paths, source revisions, and attribution.
 
-## Repository contents
+## Repository map
 
 | Path | Purpose |
 | --- | --- |
-| `.agents/skills/research-paper-writing/` | Upstream writing skill and its section guides and examples |
-| `.agents/skills/academic-research-suite/` | Research-to-paper suite and its Codex workflow adapter |
-| `.agents/skills/journal-formatting/` | Local skill for journal-specific manuscript formatting |
-| `.agents/skills/orca-scribe/` | Local daily research and work journal skill |
-| `templates/journal-profile.md` | Editable venue, layout, citation, and bibliography preferences |
+| `.agents/skills/` | Shared skills for Codex and Gemini CLI |
+| `.claude/skills/` | The same portable skills for Claude Code |
+| `integrations/codex/academic-research-suite/` | Optional Codex-only full research suite |
+| `templates/journal-profile.md` | Editable journal layout and citation profile |
 | `templates/daily.md` | Daily journal entry format |
-| `THIRD_PARTY_NOTICES.md` | Source attribution and license details |
+| `THIRD_PARTY_NOTICES.md` | License and source attributions |
