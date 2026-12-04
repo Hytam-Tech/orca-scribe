@@ -169,14 +169,3 @@ Created by [Lucians K.](https://github.com/luciaans) for [Hytam Tech](https://hy
 
 This kit includes components with separate licenses. The Academic Research Suite is CC BY-NC 4.0 and may be used only for noncommercial purposes. The research-paper-writing skill is MIT-licensed. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component paths, source revisions, and attribution.
 
-## Repository map
-
-| Path | Purpose |
-| --- | --- |
-| `.agents/skills/` | Shared skills for Google Antigravity, Codex, and Gemini CLI |
-| `.claude/skills/` | Shared skill copies for Claude Code |
-| `integrations/codex/academic-research-suite/` | Optional Codex-only full research suite |
-| `assets/social-preview.png` | 1280 × 640 GitHub share image; upload it under **Settings → General → Social preview** |
-| `templates/journal-profile.md` | Editable journal layout and citation profile |
-| `templates/daily.md` | Daily journal entry format |
-| `THIRD_PARTY_NOTICES.md` | License and source attributions |
