@@ -145,7 +145,7 @@ Use the journal-formatting skill to prepare papers/my-paper/draft.md for [journa
 ### Keep a research log
 
 ```text
-Use the orca-scribe skill to add today's research progress, decisions, blockers, and next steps to the daily journal. Use only facts from this conversation and preserve existing notes.
+Use the orca-scribe skill to add today's research progress, decisions, blockers, and next steps to the daily journal in English. Use only facts from this conversation and preserve existing notes.
 ```
 
 ### Use the full research suite in Codex

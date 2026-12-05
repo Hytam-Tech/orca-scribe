@@ -1,21 +1,21 @@
-# Jurnal kerja — YYYY-MM-DD
+# Work Journal — YYYY-MM-DD
 
-## Fokus
-
--
-
-## Selesai
+## Focus
 
 -
 
-## Catatan dan keputusan
+## Completed
 
 -
 
-## Hambatan
+## Notes and decisions
 
 -
 
-## Berikutnya
+## Blockers
+
+-
+
+## Next steps
 
 -

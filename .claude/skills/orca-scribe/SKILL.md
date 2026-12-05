@@ -1,18 +1,19 @@
 ---
 name: orca-scribe
-description: Membuat atau memperbarui jurnal kerja ringkas dari percakapan dan konteks proyek yang tersedia.
+description: Create or update concise work journals from the available conversation and project context.
 ---
 
 # Orca Scribe
 
-Gunakan skill ini saat diminta membuat, memperbarui, atau merangkum jurnal kerja.
+Use this skill when asked to create, update, or summarize a work journal.
 
-## Jurnal harian
+## Daily journal
 
-1. Gunakan tanggal yang diminta; jika tidak disebutkan, gunakan tanggal lokal saat ini.
-2. Dari root repository, gunakan format `templates/daily.md` dan tulis ke `journal/YYYY/MM/YYYY-MM-DD.md`.
-3. Gunakan bahasa pengguna. Tulis ringkas dan faktual. Cantumkan hanya hal yang didukung percakapan atau konteks proyek; jangan mengarang pekerjaan, keputusan, atau hambatan.
-4. Jika file sudah ada, pertahankan catatannya dan gabungkan informasi baru ke bagian yang sesuai tanpa duplikasi.
-5. Buat folder yang diperlukan. Jangan masukkan rahasia, kredensial, atau data pribadi yang tidak terkait pekerjaan.
+1. Use the requested date; if none is given, use the current local date.
+2. From the repository root, use `templates/daily.md` and write to `journal/YYYY/MM/YYYY-MM-DD.md`.
+3. Write journal entries in English by default, even if the conversation uses another language. Use a different language only when the user explicitly requests it.
+4. Keep entries concise and factual. Include only information supported by the conversation or project context; do not invent work, decisions, or blockers.
+5. If the file already exists, preserve its notes and merge new information into the relevant sections without duplication.
+6. Create required folders. Do not include secrets, credentials, or unrelated personal data.
 
-Jika detail penting belum tersedia, biarkan bagian terkait kosong daripada menebak.
+If an important detail is unavailable, leave the relevant section empty rather than guessing.
