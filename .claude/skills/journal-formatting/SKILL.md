@@ -9,7 +9,7 @@ Use this skill when the user wants to prepare or reformat a manuscript for a jou
 
 ## Source of truth
 
-1. Read `templates/journal-profile.md` if it exists and use the fields the user filled in.
+1. From the repository root, read `templates/journal-profile.md` if it exists and use the fields the user filled in.
 2. Follow the user's supplied author instructions or template. If the venue is named but its current rules are not supplied, check the venue's official author-guidelines page and record its URL and access date. If browsing is unavailable, ask for the guidelines instead of guessing.
 3. If the venue, article type, citation style, or output format is still unclear, ask only for the missing choice before making format-specific edits.
 4. Do not invent venue rules, word limits, reference metadata, or required statements. Flag missing or conflicting requirements.

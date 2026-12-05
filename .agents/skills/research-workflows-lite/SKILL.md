@@ -9,7 +9,7 @@ Use the vendored Academic Research Suite workflow documents as prompt guidance i
 
 ## Choose one workflow
 
-The source files are under `integrations/codex/academic-research-suite/ars/`. Read the selected `WORKFLOW.md` first, then only the prompt or reference files it needs for the current task.
+From this skill's directory, resolve the workflow source at `../../../integrations/codex/academic-research-suite/ars/`. Read the selected `WORKFLOW.md` first, then only the prompt or reference files it needs for the current task.
 
 | User task | Workflow file |
 | --- | --- |

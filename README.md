@@ -2,10 +2,10 @@
   <img src="assets/orca-scribe-logo.png" alt="Orca Scribe logo: an orca with a journal and pen" width="160">
   <h1>Orca Scribe</h1>
   <p><strong>Plan the research. Write the paper. Shape it for the journal.</strong></p>
-  <p>Use with Codex, Gemini CLI, Google Antigravity, or Claude Code—directly or through Orca.</p>
+  <p>Use with OpenCode, Codex, Gemini CLI, Google Antigravity, or Claude Code—directly or through Orca.</p>
   <p>
     <img src="https://img.shields.io/badge/purpose-research%20writing-343434?style=for-the-badge&labelColor=1f1f1f" alt="Research writing kit">
-    <img src="https://img.shields.io/badge/agents-codex%20%7C%20gemini%20cli%20%7C%20antigravity%20%7C%20claude%20code-555555?style=for-the-badge&labelColor=1f1f1f" alt="Works with Codex, Gemini CLI, Google Antigravity, and Claude Code">
+    <img src="https://img.shields.io/badge/agents-opencode%20%7C%20codex%20%7C%20gemini%20cli%20%7C%20antigravity%20%7C%20claude%20code-555555?style=for-the-badge&labelColor=1f1f1f" alt="Works with OpenCode, Codex, Gemini CLI, Google Antigravity, and Claude Code">
   </p>
   <p>
     <img src="https://img.shields.io/badge/workspace-orca%20%7C%20any%20cli-424242?style=for-the-badge&labelColor=1f1f1f" alt="Orca can launch any CLI agent">
@@ -34,10 +34,13 @@ The shared skills use the open Agent Skills format. Open the repository directly
 
 | Agent client | Skill folder in this repo | Setup |
 | --- | --- | --- |
+| OpenCode | `.agents/skills/` and `.claude/skills/` | Open this repository as the project. OpenCode discovers both folders automatically. [OpenCode skills docs](https://opencode.ai/docs/skills/) |
 | Google Antigravity | `.agents/skills/` | Open this repository as a workspace. Antigravity discovers project skills from `.agents/skills/`. [Antigravity skills docs](https://antigravity.google/docs/skills) |
 | Codex | `.agents/skills/` | Open the repository as the project. Skills are available from the project folder. [Codex CLI docs](https://developers.openai.com/codex/cli) |
 | Gemini CLI | `.agents/skills/` | Open this folder as a trusted workspace, then run `/skills list`. [Gemini CLI skills docs](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/using-agent-skills.md) |
 | Claude Code | `.claude/skills/` | Start Claude Code from the repository. The shared skills are included in Claude's project-level folder. [Claude Code skills docs](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
+
+OpenCode automatically discovers project skills in `.agents/skills/` and `.claude/skills/`, so this repository needs no extra OpenCode skill copies or configuration. If a skill is unavailable, check the selected agent's `skill` permission. When both folders contain the same ID, OpenCode selects the `.agents/skills/` definition; this repository keeps those copies identical. See the [OpenCode skills guide](https://opencode.ai/docs/skills/) for discovery and `@skill-id` invocation details.
 
 Orca can launch any CLI agent, so the Orca workflow is not tied to one client. Browser chat products do not automatically load project-local skill folders from a Git clone.
 
@@ -45,14 +48,14 @@ Orca can launch any CLI agent, so the Orca workflow is not tied to one client. B
 
 | Skill | What it helps with | Availability |
 | --- | --- | --- |
-| `research-paper-writing` | Paper outlines and sections, paragraph flow, claim-evidence alignment, and reviewer-style self-review. Its examples focus on ML/CV/NLP papers. | Antigravity, Codex, Gemini CLI, Claude Code |
-| `research-source-verification` | Checks bibliography metadata and whether cited sources support specific manuscript claims. | Antigravity, Codex, Gemini CLI, Claude Code |
-| `journal-formatting` | Journal-specific section order, page layout, figures and tables, citation style, bibliography, and submission requirements. | Antigravity, Codex, Gemini CLI, Claude Code |
-| `orca-scribe` | Daily research or work notes from the current conversation. | Antigravity, Codex, Gemini CLI, Claude Code |
-| `research-workflows-lite` | Prompt-only route to the deeper research, screening, experiment, and paper workflows bundled with this repo. | Gemini CLI and Antigravity; Codex fallback |
+| `research-paper-writing` | Paper outlines and sections, paragraph flow, claim-evidence alignment, and reviewer-style self-review. Its examples focus on ML/CV/NLP papers. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `research-source-verification` | Checks bibliography metadata and whether cited sources support specific manuscript claims. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `journal-formatting` | Journal-specific section order, page layout, figures and tables, citation style, bibliography, and submission requirements. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `orca-scribe` | Daily research or work notes from the current conversation. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `research-workflows-lite` | Prompt-only route to the deeper research, screening, experiment, and paper workflows bundled with this repo. | OpenCode, Gemini CLI, and Antigravity; Codex fallback |
 | `academic-research-suite` | Research planning, literature reviews, citation checks, paper review, revision, and full research-to-paper workflows. | Bundled Codex adapter; official upstream plugin for Claude Code |
 
-The four general-purpose skills are mirrored in `.agents/skills/` for Antigravity, Codex, and Gemini CLI, and in `.claude/skills/` for Claude Code. `research-workflows-lite` is an additional prompt-only router in `.agents/skills/`; it reads the vendored workflow documents without loading Codex-specific runtime instructions. The full Codex adapter stays under `integrations/codex/`.
+The four general-purpose skills are mirrored in `.agents/skills/` for OpenCode, Antigravity, Codex, and Gemini CLI, and in `.claude/skills/` for OpenCode and Claude Code. `research-workflows-lite` is an additional prompt-only router in `.agents/skills/`; it reads the vendored workflow documents without loading Codex-specific runtime instructions. The full Codex adapter stays under `integrations/codex/`.
 
 ## Using Orca
 
@@ -69,6 +72,7 @@ Choose one agent client and complete its own installation and sign-in:
 | Agent | Installation guide |
 | --- | --- |
 | Google Antigravity | [Antigravity](https://antigravity.google/) |
+| OpenCode | [OpenCode install and setup](https://opencode.ai/docs/) |
 | Codex | [Codex CLI](https://developers.openai.com/codex/cli) |
 | Gemini CLI | [Gemini CLI installation](https://github.com/google-gemini/gemini-cli/blob/main/docs/get-started/installation.mdx) |
 | Claude Code | [Claude Code setup](https://code.claude.com/docs/en/setup) |
@@ -98,6 +102,7 @@ cd orca-scribe
 ### 2. Open the repository and start your agent
 
 - **In Orca:** add or open the cloned `orca-scribe` folder, then choose any installed CLI agent from the agent picker.
+- **OpenCode:** start it from this folder; use `@orca-scribe`, `@research-paper-writing`, or another skill ID to request a skill.
 - **Google Antigravity:** open this folder as a workspace; project skills are in `.agents/skills/`.
 - **Codex:** open the repository as the project; skills are in `.agents/skills/`.
 - **Gemini CLI:** run it from this folder. If asked, trust the workspace, then check with `/skills list`. Use `/skills reload` after changing files in a running session.
@@ -161,15 +166,15 @@ Start a new Codex session, then ask:
 Use $academic-research-suite to plan a paper on [topic]. Identify the research question, evidence needed, outline, citation style, and next checkpoint. Stop after the plan.
 ```
 
-### Use the research workflows in Gemini CLI and Google Antigravity
+### Use the research workflows in OpenCode, Gemini CLI, and Google Antigravity
 
-Open this cloned repository as the project or workspace. The `research-workflows-lite` skill routes requests to the vendored research workflow documents while using only the current agent's available tools. In Gemini CLI, check discovery with `/skills list`; in Antigravity, open the repository as a workspace.
+Open this cloned repository as the project or workspace. The `research-workflows-lite` skill routes requests to the vendored research workflow documents while using only the current agent's available tools. In OpenCode, invoke it as `@research-workflows-lite`; in Gemini CLI, check discovery with `/skills list`; in Antigravity, open the repository as a workspace.
 
 ```text
 Use the research-workflows-lite skill to plan a paper on [topic]. Read the relevant workflow, clarify the research question, and return a plan with evidence needs and open questions. Do not draft the full paper yet.
 ```
 
-This is a prompt-only route to the vendored workflows, not a native Gemini or Antigravity runtime adapter. Codex hooks, fixed agent teams, and Codex runtime tooling are not included. If a requested check needs a missing capability, the agent should report it instead of claiming it ran. The vendored suite is CC BY-NC 4.0, so its noncommercial and attribution terms apply.
+This is a prompt-only route to the vendored workflows, not the full Academic Research Suite runtime adapter. Codex hooks, fixed agent teams, and Codex runtime tooling are not included. If a requested check needs a missing capability, the agent should report it instead of claiming it ran. The vendored suite is CC BY-NC 4.0, so its noncommercial and attribution terms apply.
 
 ### Use the full research suite in Claude Code
 
