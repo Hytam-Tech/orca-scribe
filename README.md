@@ -1,8 +1,8 @@
 <div align="center">
   <img src="assets/orca-scribe-logo.png" alt="Orca Scribe logo: an orca with a journal and pen" width="160">
   <h1>Orca Scribe</h1>
-  <p><strong>Plan the research. Write the paper. Shape it for the journal.</strong></p>
-  <p>Use with OpenCode, Codex, Gemini CLI, Google Antigravity, or Claude Code—directly or through Orca.</p>
+  <p><strong>Plan the research. Write the manuscript. Shape it for submission.</strong></p>
+  <p>Use with OpenCode, Google Antigravity, Codex, Gemini CLI, Claude Code, or any compatible CLI—directly or through Orca.</p>
   <p>
     <img src="https://img.shields.io/badge/purpose-research%20writing-343434?style=for-the-badge&labelColor=1f1f1f" alt="Research writing kit">
     <img src="https://img.shields.io/badge/agents-5%20CLI%20clients-555555?style=for-the-badge&labelColor=1f1f1f" alt="Works with OpenCode, Codex, Gemini CLI, Google Antigravity, and Claude Code">
