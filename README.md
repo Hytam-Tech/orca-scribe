@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/orca-scribe-logo.png" alt="Orca Scribe logo: an orca with a journal and pen" width="160">
+  <img src="assets/orca-scribe-logo.png" alt="Orca Scribe logo: an orca with a journal and pen" width="128">
   <h1>Orca Scribe</h1>
   <p><strong>Plan the research. Write the manuscript. Shape it for submission.</strong></p>
   <p>Use with OpenCode, Google Antigravity, Codex, Gemini CLI, Claude Code, or any compatible CLI, directly or through Orca.</p>
