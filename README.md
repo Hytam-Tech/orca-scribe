@@ -5,12 +5,13 @@
   <p>Use with OpenCode, Codex, Gemini CLI, Google Antigravity, or Claude Code—directly or through Orca.</p>
   <p>
     <img src="https://img.shields.io/badge/purpose-research%20writing-343434?style=for-the-badge&labelColor=1f1f1f" alt="Research writing kit">
-    <img src="https://img.shields.io/badge/agents-opencode%20%7C%20codex%20%7C%20gemini%20cli%20%7C%20antigravity%20%7C%20claude%20code-555555?style=for-the-badge&labelColor=1f1f1f" alt="Works with OpenCode, Codex, Gemini CLI, Google Antigravity, and Claude Code">
+    <img src="https://img.shields.io/badge/agents-5%20CLI%20clients-555555?style=for-the-badge&labelColor=1f1f1f" alt="Works with OpenCode, Codex, Gemini CLI, Google Antigravity, and Claude Code">
+    <img src="https://img.shields.io/badge/workspace-Orca%20%7C%20any%20CLI-424242?style=for-the-badge&labelColor=1f1f1f" alt="Orca can launch any CLI agent">
   </p>
   <p>
-    <img src="https://img.shields.io/badge/workspace-orca%20%7C%20any%20cli-424242?style=for-the-badge&labelColor=1f1f1f" alt="Orca can launch any CLI agent">
-    <img src="https://img.shields.io/badge/output-Markdown%20%7C%20DOCX%20%7C%20PDF%20%7C%20LaTeX-666666?style=for-the-badge&logo=markdown&logoColor=white&labelColor=1f1f1f" alt="Markdown, DOCX, PDF, and LaTeX output">
+    <img src="https://img.shields.io/badge/output-MD%20%C2%B7%20DOCX%20%C2%B7%20PDF%20%C2%B7%20LaTeX-666666?style=for-the-badge&logo=markdown&logoColor=white&labelColor=1f1f1f" alt="Markdown, DOCX, PDF, and LaTeX output">
     <img src="https://img.shields.io/badge/workflow-research%20to%20submission-383838?style=for-the-badge&labelColor=1f1f1f" alt="Research-to-submission workflow">
+    <a href="https://github.com/Hytam-Tech/orca-scribe/actions/workflows/skill-hygiene.yml"><img src="https://img.shields.io/github/actions/workflow/status/Hytam-Tech/orca-scribe/skill-hygiene.yml?branch=main&label=skill%20hygiene&style=for-the-badge&labelColor=1f1f1f" alt="Skill Hygiene CI status"></a>
   </p>
   <p>
     <a href="#research-to-submission-workflow">Workflow</a> ·
@@ -58,18 +59,18 @@ Orca can launch any CLI agent, so the Orca workflow is not tied to one client. B
 
 ## Included skills
 
-| Skill | Stage | What it helps with | Availability |
-| --- | --- | --- | --- |
-| `literature-matrix` | Plan | Synthesizes multiple papers into a structured comparison matrix for Related Work and gap analysis. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `research-paper-writing` | Plan & Draft | Paper outlines and sections, paragraph flow, claim-evidence alignment, and reviewer-style self-review. Its examples focus on ML/CV/NLP papers. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `academic-paraphrasing` | Polish | Paraphrases passages cleanly and removes AI-sounding clichés while preserving scientific meaning, domain terms, and citations. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `research-source-verification` | Verify | Checks bibliography metadata and whether cited sources support specific manuscript claims. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `journal-formatting` | Format | Journal-specific section order, page layout, figures and tables, citation style, bibliography, and submission requirements. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `pre-submission-audit` | Audit | Audits numerical consistency, undefined acronyms, orphan citations, anonymization leaks, and required declarations before submission. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `reviewer-rebuttal` | Revise | Converts peer-review, editor, or advisor comments into a point-by-point response letter and revision matrix. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `orca-scribe` | Log | Daily research or work notes from the current conversation. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `research-workflows-lite` | Suite | Prompt-only route to the deeper research, screening, experiment, and paper workflows bundled with this repo. | OpenCode, Gemini CLI, and Antigravity; Codex fallback |
-| `academic-research-suite` | Suite | Research planning, literature reviews, citation checks, paper review, revision, and full research-to-paper workflows. | Bundled Codex adapter; official upstream plugin for Claude Code |
+| Skill | Stage | What it helps with |
+| --- | --- | --- |
+| `literature-matrix` | Plan | Synthesizes multiple papers into a comparison matrix for Related Work and gap analysis. |
+| `research-paper-writing` | Plan & Draft | Paper outlines and sections, paragraph flow, claim-evidence alignment, and self-review (examples focus on ML/CV/NLP). |
+| `academic-paraphrasing` | Polish | Paraphrases passages cleanly and removes AI-sounding clichés while preserving meaning, domain terms, and citations. |
+| `research-source-verification` | Verify | Checks bibliography metadata and whether cited sources support specific manuscript claims. |
+| `journal-formatting` | Format | Section order, page layout, figures/tables, citation style, bibliography, and submission requirements. |
+| `pre-submission-audit` | Audit | Audits numerical consistency, undefined acronyms, orphan citations, anonymization leaks, and required declarations. |
+| `reviewer-rebuttal` | Revise | Converts peer-review, editor, or advisor comments into a point-by-point response letter and revision matrix. |
+| `orca-scribe` | Log | Daily research or work notes from the current conversation. |
+| `research-workflows-lite` | Suite | Prompt-only route to bundled research/experiment/paper workflows (OpenCode, Gemini CLI, Antigravity; Codex fallback). |
+| `academic-research-suite` | Suite | Full research-to-paper workflows (bundled Codex adapter under `integrations/codex/`; upstream plugin for Claude Code). |
 
 The eight general-purpose skills are mirrored in `.agents/skills/` for OpenCode, Antigravity, Codex, and Gemini CLI, and in `.claude/skills/` for OpenCode and Claude Code. `research-workflows-lite` is an additional prompt-only router in `.agents/skills/`; it reads the vendored workflow documents without loading Codex-specific runtime instructions. The full Codex adapter stays under `integrations/codex/`.
 
@@ -95,7 +96,8 @@ Choose one agent client and complete its own installation and sign-in:
 
 Orca launches the installed client from the project workspace. Its permissions are controlled by Orca and the agent, so check **Settings → Agents → Agent Permissions** before starting; choose **Manual** if you want to approve actions as they run.
 
-### 3. Install the optional Word Document Viewer plugin
+<details>
+<summary><strong>3. Optional: Install the Word Document Viewer plugin</strong></summary>
 
 This plugin is only needed to preview Word documents in Orca. It is not required for the Markdown skills or paper-writing workflow.
 
@@ -105,6 +107,8 @@ This plugin is only needed to preview Word documents in Orca. It is not required
 4. Review the plugin access screen and enable it if you want to use it.
 
 The plugin opens `.docx` files as **read-only** pages. It can show page layout, tables, images, tracked changes, and comments, and supports search and zoom. It does not edit or save changes back to a Word document. See the [official plugin page](https://orca.dev/plugins/stablyai/orca-plugins/orca-docx) and [plugin README](https://github.com/stablyai/orca-plugins/blob/main/plugins/docx/README.md).
+
+</details>
 
 ## Quick start
 
@@ -137,56 +141,87 @@ Use one of the prompts below, or test the kit in 1 minute using [`examples/mini-
 ### Plan and draft a paper
 
 ```text
-Use the research-paper-writing skill to help plan a paper about [topic]. My field is [field], my target journal is [journal], and my current materials are [notes/data/sources]. Start with the research question, outline, and missing-evidence list. Stop before drafting the full paper.
-```
-
-### Build a literature matrix
-
-```text
-Use the literature-matrix skill to compare the papers in research/notes/ and identify candidate research gaps for [topic]. Mark unverified fields clearly and do not invent paper details.
-```
-
-### Improve a section
-
-```text
-Use the research-paper-writing skill to revise the [Introduction/Abstract/Methods] in papers/my-paper/draft.md. Preserve my scientific meaning, improve the argument flow, and flag claims that need evidence instead of adding unsupported claims.
+Use the research-paper-writing skill to help plan a paper about [topic].
+My field is [field], my target journal is [journal], and my current materials
+are [notes/data/sources]. Start with the research question, outline, and
+missing-evidence list. Stop before drafting the full paper.
 ```
 
 ### Paraphrase and polish academic voice
 
 ```text
-Use the academic-paraphrasing skill to paraphrase and polish the [section] in papers/my-paper/draft.md in [English/Indonesian]. Remove AI-sounding clichés and repetitive transitions while keeping my exact scientific meaning, domain terms, numbers, and citations. Save a revised copy and keep the original unchanged.
+Use the academic-paraphrasing skill to paraphrase and polish the [section]
+in papers/my-paper/draft.md in [English/Indonesian]. Remove AI-sounding clichés
+and repetitive transitions while keeping my exact scientific meaning, domain
+terms, numbers, and citations. Save a revised copy and keep the original unchanged.
 ```
 
 ### Verify citations and source support
 
 ```text
-Use the research-source-verification skill to check the citations in papers/my-paper/draft.md. Verify bibliography metadata and whether each cited source supports the specific claim. Report evidence locations, mismatches, and anything you could not verify. Do not edit the manuscript yet.
+Use the research-source-verification skill to check the citations in
+papers/my-paper/draft.md. Verify bibliography metadata and whether each cited
+source supports the specific claim. Report evidence locations, mismatches, and
+anything you could not verify. Do not edit the manuscript yet.
 ```
 
 ### Apply journal formatting
 
 ```text
-Use the journal-formatting skill to prepare papers/my-paper/draft.md for [journal]. Follow templates/journal-profile.md and the journal's current official guidelines. Save a formatted copy, keep the original unchanged, and report missing requirements or reference details.
+Use the journal-formatting skill to prepare papers/my-paper/draft.md for
+[journal]. Follow templates/journal-profile.md and the journal's current
+official guidelines. Save a formatted copy, keep the original unchanged, and
+report missing requirements or reference details.
+```
+
+<details>
+<summary><strong>More workflow prompts (literature matrix, section revision, audit, rebuttal, research log)</strong></summary>
+
+### Build a literature matrix
+
+```text
+Use the literature-matrix skill to compare the papers in research/notes/ and
+identify candidate research gaps for [topic]. Mark unverified fields clearly
+and do not invent paper details.
+```
+
+### Improve a section
+
+```text
+Use the research-paper-writing skill to revise the [Introduction/Abstract/Methods]
+in papers/my-paper/draft.md. Preserve my scientific meaning, improve the argument
+flow, and flag claims that need evidence instead of adding unsupported claims.
 ```
 
 ### Run a pre-submission audit
 
 ```text
-Use the pre-submission-audit skill to check papers/my-paper/draft.md against templates/journal-profile.md. Report numerical mismatches, undefined acronyms, orphan citations, anonymization leaks, and missing declarations without editing the file.
+Use the pre-submission-audit skill to check papers/my-paper/draft.md against
+templates/journal-profile.md. Report numerical mismatches, undefined acronyms,
+orphan citations, anonymization leaks, and missing declarations without editing
+the file.
 ```
 
 ### Draft a reviewer rebuttal
 
 ```text
-Use the reviewer-rebuttal skill to turn these reviewer comments into a point-by-point response letter and revision matrix for papers/my-paper/draft.md. Flag any item that needs new experiments or my decision.
+Use the reviewer-rebuttal skill to turn these reviewer comments into a
+point-by-point response letter and revision matrix for papers/my-paper/draft.md.
+Flag any item that needs new experiments or my decision.
 ```
 
 ### Keep a research log
 
 ```text
-Use the orca-scribe skill to add today's research progress, decisions, blockers, and next steps to the daily journal in English. Use only facts from this conversation and preserve existing notes.
+Use the orca-scribe skill to add today's research progress, decisions,
+blockers, and next steps to the daily journal in English. Use only facts
+from this conversation and preserve existing notes.
 ```
+
+</details>
+
+<details>
+<summary><strong>Academic Research Suite prompts (Codex, OpenCode / Gemini CLI / Antigravity, Claude Code)</strong></summary>
 
 ### Use the full research suite in Codex
 
@@ -203,7 +238,9 @@ cp -R integrations/codex/academic-research-suite .agents/skills/
 Start a new Codex session, then ask:
 
 ```text
-Use $academic-research-suite to plan a paper on [topic]. Identify the research question, evidence needed, outline, citation style, and next checkpoint. Stop after the plan.
+Use $academic-research-suite to plan a paper on [topic]. Identify the research
+question, evidence needed, outline, citation style, and next checkpoint.
+Stop after the plan.
 ```
 
 ### Use the research workflows in OpenCode, Gemini CLI, and Google Antigravity
@@ -211,7 +248,9 @@ Use $academic-research-suite to plan a paper on [topic]. Identify the research q
 Open this cloned repository as the project or workspace. The `research-workflows-lite` skill routes requests to the vendored research workflow documents while using only the current agent's available tools. In OpenCode, invoke it as `@research-workflows-lite`; in Gemini CLI, check discovery with `/skills list`; in Antigravity, open the repository as a workspace.
 
 ```text
-Use the research-workflows-lite skill to plan a paper on [topic]. Read the relevant workflow, clarify the research question, and return a plan with evidence needs and open questions. Do not draft the full paper yet.
+Use the research-workflows-lite skill to plan a paper on [topic]. Read the
+relevant workflow, clarify the research question, and return a plan with
+evidence needs and open questions. Do not draft the full paper yet.
 ```
 
 This is a prompt-only route to the vendored workflows, not the full Academic Research Suite runtime adapter. Codex hooks, fixed agent teams, and Codex runtime tooling are not included. If a requested check needs a missing capability, the agent should report it instead of claiming it ran. The vendored suite is CC BY-NC 4.0, so its noncommercial and attribution terms apply.
@@ -232,6 +271,8 @@ Then start a workflow, for example:
 ```
 
 This plugin is maintained upstream, separately from this repository's Codex adapter. It is licensed CC BY-NC 4.0; follow its attribution and noncommercial terms. See the [upstream setup guide](https://github.com/Imbad0202/academic-research-skills/blob/main/docs/SETUP.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+</details>
 
 ## Journal profile
 
