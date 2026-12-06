@@ -9,24 +9,36 @@
   </p>
   <p>
     <img src="https://img.shields.io/badge/workspace-orca%20%7C%20any%20cli-424242?style=for-the-badge&labelColor=1f1f1f" alt="Orca can launch any CLI agent">
-    <img src="https://img.shields.io/badge/output-Markdown-666666?style=for-the-badge&logo=markdown&logoColor=white&labelColor=1f1f1f" alt="Markdown output">
-    <img src="https://img.shields.io/badge/workflow-research%20to%20paper-383838?style=for-the-badge&labelColor=1f1f1f" alt="Research-to-paper workflow">
+    <img src="https://img.shields.io/badge/output-Markdown%20%7C%20DOCX%20%7C%20PDF%20%7C%20LaTeX-666666?style=for-the-badge&logo=markdown&logoColor=white&labelColor=1f1f1f" alt="Markdown, DOCX, PDF, and LaTeX output">
+    <img src="https://img.shields.io/badge/workflow-research%20to%20submission-383838?style=for-the-badge&labelColor=1f1f1f" alt="Research-to-submission workflow">
   </p>
   <p>
+    <a href="#research-to-submission-workflow">Workflow</a> ·
     <a href="#supported-agents">Supported agents</a> ·
     <a href="#included-skills">Skills</a> ·
     <a href="#using-orca">Using Orca</a> ·
     <a href="#quick-start">Quick start</a> ·
     <a href="#prompts">Prompts</a> ·
-    <a href="#journal-profile">Journal profile</a>
+    <a href="#journal-profile">Profiles</a> ·
+    <a href="#export-and-helper-scripts">Export</a>
   </p>
 </div>
 
 ---
 
-Orca Scribe is a reusable research and writing kit. Clone it once, open the repository in a supported agent, and ask for help planning a paper, improving a section, checking references, or applying a journal's format.
+Orca Scribe is a reusable research and academic writing kit for **journal papers, conference papers, theses/dissertations, and course papers**—in English or any language you prompt in. Clone it once, open the repository in a supported agent (or launch one through Orca), and move from literature synthesis to a submission-ready manuscript.
 
 > Skills provide workflows and writing guidance. The AI model and available tools come from the agent you run. You remain responsible for the sources, methods, results, and final manuscript.
+
+## Research-to-submission workflow
+
+| Stage | Goal | Skills & tools |
+| --- | --- | --- |
+| **1. Plan & synthesize** | Compare papers, spot gaps, and frame the research question and outline | `literature-matrix`, `research-paper-writing`, `research-workflows-lite` |
+| **2. Draft & polish** | Write sections, improve argument flow, paraphrase cleanly, and remove AI clichés | `research-paper-writing`, `academic-paraphrasing` |
+| **3. Verify & audit** | Check citation metadata, claim-source support, number consistency, and declarations | `research-source-verification`, `pre-submission-audit` |
+| **4. Format & export** | Apply venue/campus rules and export to `.docx`, `.pdf`, or `.tex` (with Orca `.docx` preview) | `journal-formatting`, `templates/profiles/`, `scripts/export-manuscript` |
+| **5. Revise & log** | Turn peer-review or advisor comments into point-by-point rebuttals and keep daily logs | `reviewer-rebuttal`, `orca-scribe` |
 
 ## Supported agents
 
@@ -46,16 +58,20 @@ Orca can launch any CLI agent, so the Orca workflow is not tied to one client. B
 
 ## Included skills
 
-| Skill | What it helps with | Availability |
-| --- | --- | --- |
-| `research-paper-writing` | Paper outlines and sections, paragraph flow, claim-evidence alignment, and reviewer-style self-review. Its examples focus on ML/CV/NLP papers. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `research-source-verification` | Checks bibliography metadata and whether cited sources support specific manuscript claims. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `journal-formatting` | Journal-specific section order, page layout, figures and tables, citation style, bibliography, and submission requirements. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `orca-scribe` | Daily research or work notes from the current conversation. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
-| `research-workflows-lite` | Prompt-only route to the deeper research, screening, experiment, and paper workflows bundled with this repo. | OpenCode, Gemini CLI, and Antigravity; Codex fallback |
-| `academic-research-suite` | Research planning, literature reviews, citation checks, paper review, revision, and full research-to-paper workflows. | Bundled Codex adapter; official upstream plugin for Claude Code |
+| Skill | Stage | What it helps with | Availability |
+| --- | --- | --- | --- |
+| `literature-matrix` | Plan | Synthesizes multiple papers into a structured comparison matrix for Related Work and gap analysis. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `research-paper-writing` | Plan & Draft | Paper outlines and sections, paragraph flow, claim-evidence alignment, and reviewer-style self-review. Its examples focus on ML/CV/NLP papers. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `academic-paraphrasing` | Polish | Paraphrases passages cleanly and removes AI-sounding clichés while preserving scientific meaning, domain terms, and citations. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `research-source-verification` | Verify | Checks bibliography metadata and whether cited sources support specific manuscript claims. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `journal-formatting` | Format | Journal-specific section order, page layout, figures and tables, citation style, bibliography, and submission requirements. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `pre-submission-audit` | Audit | Audits numerical consistency, undefined acronyms, orphan citations, anonymization leaks, and required declarations before submission. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `reviewer-rebuttal` | Revise | Converts peer-review, editor, or advisor comments into a point-by-point response letter and revision matrix. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `orca-scribe` | Log | Daily research or work notes from the current conversation. | OpenCode, Antigravity, Codex, Gemini CLI, Claude Code |
+| `research-workflows-lite` | Suite | Prompt-only route to the deeper research, screening, experiment, and paper workflows bundled with this repo. | OpenCode, Gemini CLI, and Antigravity; Codex fallback |
+| `academic-research-suite` | Suite | Research planning, literature reviews, citation checks, paper review, revision, and full research-to-paper workflows. | Bundled Codex adapter; official upstream plugin for Claude Code |
 
-The four general-purpose skills are mirrored in `.agents/skills/` for OpenCode, Antigravity, Codex, and Gemini CLI, and in `.claude/skills/` for OpenCode and Claude Code. `research-workflows-lite` is an additional prompt-only router in `.agents/skills/`; it reads the vendored workflow documents without loading Codex-specific runtime instructions. The full Codex adapter stays under `integrations/codex/`.
+The eight general-purpose skills are mirrored in `.agents/skills/` for OpenCode, Antigravity, Codex, and Gemini CLI, and in `.claude/skills/` for OpenCode and Claude Code. `research-workflows-lite` is an additional prompt-only router in `.agents/skills/`; it reads the vendored workflow documents without loading Codex-specific runtime instructions. The full Codex adapter stays under `integrations/codex/`.
 
 ## Using Orca
 
@@ -108,13 +124,13 @@ cd orca-scribe
 - **Gemini CLI:** run it from this folder. If asked, trust the workspace, then check with `/skills list`. Use `/skills reload` after changing files in a running session.
 - **Claude Code:** start it from this folder; skills are in `.claude/skills/`.
 
-### 3. Set the target journal
+### 3. Set the target journal or thesis profile
 
-Edit [`templates/journal-profile.md`](templates/journal-profile.md), or provide the journal's official author guidelines in your prompt.
+Edit [`templates/journal-profile.md`](templates/journal-profile.md) (start with its 6-field **Quick fill** section), pick a baseline preset from [`templates/profiles/`](templates/profiles/), or paste the official author/campus guidelines directly in your prompt.
 
 ### 4. Ask for the task
 
-Use one of the prompts below. The skills can work in English or the language you request; specify the language of the manuscript and the target audience.
+Use one of the prompts below, or test the kit in 1 minute using [`examples/mini-paper/`](examples/mini-paper/). The skills work in English or any language you request; specify the manuscript language and target audience.
 
 ## Prompts
 
@@ -124,10 +140,22 @@ Use one of the prompts below. The skills can work in English or the language you
 Use the research-paper-writing skill to help plan a paper about [topic]. My field is [field], my target journal is [journal], and my current materials are [notes/data/sources]. Start with the research question, outline, and missing-evidence list. Stop before drafting the full paper.
 ```
 
+### Build a literature matrix
+
+```text
+Use the literature-matrix skill to compare the papers in research/notes/ and identify candidate research gaps for [topic]. Mark unverified fields clearly and do not invent paper details.
+```
+
 ### Improve a section
 
 ```text
 Use the research-paper-writing skill to revise the [Introduction/Abstract/Methods] in papers/my-paper/draft.md. Preserve my scientific meaning, improve the argument flow, and flag claims that need evidence instead of adding unsupported claims.
+```
+
+### Paraphrase and polish academic voice
+
+```text
+Use the academic-paraphrasing skill to paraphrase and polish the [section] in papers/my-paper/draft.md in [English/Indonesian]. Remove AI-sounding clichés and repetitive transitions while keeping my exact scientific meaning, domain terms, numbers, and citations. Save a revised copy and keep the original unchanged.
 ```
 
 ### Verify citations and source support
@@ -140,6 +168,18 @@ Use the research-source-verification skill to check the citations in papers/my-p
 
 ```text
 Use the journal-formatting skill to prepare papers/my-paper/draft.md for [journal]. Follow templates/journal-profile.md and the journal's current official guidelines. Save a formatted copy, keep the original unchanged, and report missing requirements or reference details.
+```
+
+### Run a pre-submission audit
+
+```text
+Use the pre-submission-audit skill to check papers/my-paper/draft.md against templates/journal-profile.md. Report numerical mismatches, undefined acronyms, orphan citations, anonymization leaks, and missing declarations without editing the file.
+```
+
+### Draft a reviewer rebuttal
+
+```text
+Use the reviewer-rebuttal skill to turn these reviewer comments into a point-by-point response letter and revision matrix for papers/my-paper/draft.md. Flag any item that needs new experiments or my decision.
 ```
 
 ### Keep a research log
@@ -195,9 +235,53 @@ This plugin is maintained upstream, separately from this repository's Codex adap
 
 ## Journal profile
 
-Edit [`templates/journal-profile.md`](templates/journal-profile.md) for a journal, conference, or department. It covers article type, section order, page setup, abstract and keyword limits, figure and table placement, citation style, reference ordering, and required declarations.
+Edit [`templates/journal-profile.md`](templates/journal-profile.md) for a journal, conference, or department. Start with its 6-field **Quick fill** section and fill detailed sections only as needed.
+
+For faster setup, copy or reference a baseline preset from [`templates/profiles/`](templates/profiles/):
+
+| Preset | Use case |
+| --- | --- |
+| [`ieee.md`](templates/profiles/ieee.md) | IEEE journals, letters, and conference papers |
+| [`apa7.md`](templates/profiles/apa7.md) | APA 7th edition empirical, review, and student papers |
+| [`elsevier.md`](templates/profiles/elsevier.md) | Elsevier journals (Highlights, CRediT, Guide for Authors) |
+| [`thesis.md`](templates/profiles/thesis.md) | Undergraduate, master's, and doctoral theses in any language |
+| [`course-paper.md`](templates/profiles/course-paper.md) | Coursework essays, term papers, and seminar papers |
 
 The `journal-formatting` skill treats the profile and official author guidelines as the source of truth. It does not guess venue rules or invent reference details. When a current rule is missing, the skill asks for the guidelines or identifies the gap.
+
+## Export and helper scripts
+
+### Export manuscripts to DOCX, PDF, or LaTeX
+
+[`scripts/export-manuscript.ps1`](scripts/export-manuscript.ps1) and [`scripts/export-manuscript.sh`](scripts/export-manuscript.sh) convert Markdown drafts via [Pandoc](https://pandoc.org/installing.html) without modifying the source file:
+
+```powershell
+.\scripts\export-manuscript.ps1 -InputFile .\papers\my-paper\draft.md -Bibliography .\papers\my-paper\references.bib
+```
+
+```sh
+./scripts/export-manuscript.sh papers/my-paper/draft.md --bib papers/my-paper/references.bib
+```
+
+Pass `--format pdf` or `--format tex` (`-Format pdf` / `-Format tex` in PowerShell), `--csl` for citation styles, or `--reference-doc` for custom Word templates. Exported `.docx` files can be previewed directly inside Orca using the **Word Document Viewer** plugin.
+
+### Sync mirrored skills & CI hygiene
+
+[`scripts/sync-skills.ps1`](scripts/sync-skills.ps1) and [`scripts/sync-skills.sh`](scripts/sync-skills.sh) keep `.agents/skills/` and `.claude/skills/` identical for the eight shared skills:
+
+```powershell
+.\scripts\sync-skills.ps1 -Check
+```
+
+```sh
+./scripts/sync-skills.sh --check
+```
+
+[`.github/workflows/skill-hygiene.yml`](.github/workflows/skill-hygiene.yml) runs two-way parity and YAML frontmatter checks automatically on every push and pull request.
+
+### 1-minute sandbox
+
+Test the paraphrasing, pre-submission audit, reviewer rebuttal, and `.docx` export workflow right away using [`examples/mini-paper/`](examples/mini-paper/).
 
 ## Privacy
 

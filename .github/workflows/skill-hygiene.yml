@@ -1,0 +1,81 @@
+name: Skill Hygiene
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify mirrored skills and SKILL.md frontmatter
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(".")
+          agents_dir = root / ".agents" / "skills"
+          claude_dir = root / ".claude" / "skills"
+
+          errors = []
+
+          if not agents_dir.is_dir() or not claude_dir.is_dir():
+              errors.append("Missing .agents/skills or .claude/skills directory")
+          else:
+              excluded = {"research-workflows-lite", "academic-research-suite"}
+              expected_shared = sorted(
+                  p.name for p in agents_dir.iterdir() if p.is_dir() and p.name not in excluded
+              )
+              claude_skills = sorted(p.name for p in claude_dir.iterdir() if p.is_dir())
+
+              for missing in sorted(set(expected_shared) - set(claude_skills)):
+                  errors.append(f"Shared skill missing in .claude/skills/: {missing}")
+              for extra in sorted(set(claude_skills) - set(expected_shared)):
+                  errors.append(f"Unexpected skill in .claude/skills/: {extra}")
+
+              for skill in sorted(set(expected_shared) & set(claude_skills)):
+                  a_skill = agents_dir / skill
+                  c_skill = claude_dir / skill
+
+                  a_files = {p.relative_to(a_skill): p for p in a_skill.rglob("*") if p.is_file()}
+                  c_files = {p.relative_to(c_skill): p for p in c_skill.rglob("*") if p.is_file()}
+
+                  for missing in sorted(set(c_files) - set(a_files)):
+                      errors.append(f"Missing in .agents/skills/{skill}: {missing}")
+                  for extra in sorted(set(a_files) - set(c_files)):
+                      errors.append(f"Extra in .agents/skills/{skill}: {extra}")
+                  for rel in sorted(set(a_files) & set(c_files)):
+                      if a_files[rel].read_bytes() != c_files[rel].read_bytes():
+                          errors.append(f"Content mismatch in {skill}/{rel}")
+
+              for base in (agents_dir, claude_dir):
+                  for skill_dir in sorted(p for p in base.iterdir() if p.is_dir()):
+                      skill_md = skill_dir / "SKILL.md"
+                      if not skill_md.is_file():
+                          errors.append(f"Missing SKILL.md in {skill_dir}")
+                          continue
+                      text = skill_md.read_text(encoding="utf-8")
+                      m = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.DOTALL)
+                      if not m:
+                          errors.append(f"Invalid or missing YAML frontmatter in {skill_md}")
+                          continue
+                      fm = m.group(1)
+                      name_m = re.search(r"^name:\s*(.+?)\s*$", fm, re.MULTILINE)
+                      desc_m = re.search(r"^description:\s*(.+?)\s*$", fm, re.MULTILINE)
+                      if not name_m or name_m.group(1).strip('"\'') != skill_dir.name:
+                          errors.append(f"Frontmatter name mismatch in {skill_md}")
+                      if not desc_m or not desc_m.group(1).strip('"\''):
+                          errors.append(f"Empty or missing description in {skill_md}")
+
+          if errors:
+              for err in errors:
+                  print(f"ERROR: {err}", file=sys.stderr)
+              sys.exit(1)
+
+          print("All mirrored skills and SKILL.md frontmatter checks passed.")
+          PY

@@ -2,6 +2,17 @@
 
 Use one profile for each target journal, conference, or department. Fill it from the current official author guidelines or a supplied template. Leave unknown fields blank; the agent should ask or flag them instead of guessing. Record the selected article type when rules vary by category.
 
+## Quick fill (start here)
+
+Fill these 6 core fields first and leave detailed sections below blank until needed:
+
+- Venue:
+- Article type:
+- Official author-guidelines URL:
+- Source file(s):
+- Requested output format: (Markdown / DOCX / LaTeX / PDF / other)
+- Citation style:
+
 ## Target and source
 
 - Venue:
