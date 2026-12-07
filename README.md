@@ -31,6 +31,8 @@ Orca Scribe is a reusable research and academic writing kit for **journal papers
 
 > Skills provide workflows and writing guidance. The AI model and available tools come from the agent you run. You remain responsible for the sources, methods, results, and final manuscript.
 
+## Preview
+
 <div align="center">
   <img src="assets/orca-scribe-demo.gif" alt="Orca Scribe demo preview" width="100%">
 </div>
