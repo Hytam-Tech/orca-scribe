@@ -334,6 +334,16 @@ Test the paraphrasing, pre-submission audit, reviewer rebuttal, and `.docx` expo
 
 The recommended `papers/`, `research/`, and `journal/` working folders are ignored by Git so manuscripts and notes are not pushed accidentally. Review your Git settings before adding private material to any remote repository.
 
+## Star History
+
+<a href="https://www.star-history.com/?repos=hytam-tech%2Forca-scribe&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=hytam-tech/orca-scribe&type=date&theme=dark&legend=bottom-right" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=hytam-tech/orca-scribe&type=date&legend=bottom-right" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=hytam-tech/orca-scribe&type=date&legend=bottom-right" />
+ </picture>
+</a>
+
 ## Licenses and attribution
 
 Created by [Lucians K.](https://github.com/luciaans) for [Hytam Tech](https://hytamtech.web.id).
